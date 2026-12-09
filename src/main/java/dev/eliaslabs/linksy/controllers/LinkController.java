@@ -31,6 +31,7 @@ public class LinkController {
     @ResponseStatus(HttpStatus.CREATED)
     public LinkResponseDTO save(@Valid @RequestBody LinkRequestDTO linkRequestDTO,
                                 @AuthenticationPrincipal User user) {
+
         return linkService.save(linkRequestDTO, user);
     }
 
@@ -38,6 +39,7 @@ public class LinkController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable UUID id,
                        @AuthenticationPrincipal User user) {
+
         linkService.delete(id, user.getId());
     }
 
