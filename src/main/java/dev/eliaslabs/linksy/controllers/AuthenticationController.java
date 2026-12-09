@@ -20,7 +20,7 @@ public class AuthenticationController {
     private final AuthenticationService authenticationService;
 
     @PostMapping("/login")
-    public LoginResponseDTO login(@RequestBody @Valid LoginRequestDTO loginRequestDTO) throws Exception {
+    public LoginResponseDTO login(@RequestBody @Valid LoginRequestDTO loginRequestDTO) {
         return authenticationService.login(loginRequestDTO);
     }
 
